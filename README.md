@@ -151,3 +151,32 @@ Suraj Gurung
 
 GitHub: https://github.com/yoshinoGrg
 
+
+---
+
+## Application Screenshots
+
+### 1. Management Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Employee Management
+![Employee Management](screenshots/employees.png)
+
+### 3. Employee Registration
+![Employee Registration](screenshots/employee-registration.png)
+
+### 4. Attendance Management
+![Attendance Management](screenshots/attendance.png)
+
+### 5. Attendance History
+![Attendance History](screenshots/attendance-history.png)
+
+### 6. Leave Management
+![Leave Management](screenshots/leave-management.png)
+
+### 7. Notification Center
+![Notifications](screenshots/notifications.png)
+
+### 8. Reports and Analytics
+![Reports](screenshots/reports.png)
+
