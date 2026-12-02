@@ -1,0 +1,88 @@
+@model ReportViewModel
+
+<div class="panel mb-4">
+
+    <div class="page-heading">
+
+        <h5>Attendance Report</h5>
+
+        <a asp-action="ExportAttendance"
+           asp-route-startDate="@Model.StartDate.ToString("yyyy-MM-dd")"
+           asp-route-endDate="@Model.EndDate.ToString("yyyy-MM-dd")"
+           asp-route-employeeId="@Model.EmployeeId"
+           asp-route-departmentId="@Model.DepartmentId"
+           class="btn btn-success btn-sm">
+
+            Download CSV
+
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Hours</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var record in Model.Attendances)
+                {
+                    <tr>
+                        <td>@record.Employee?.EmployeeCode</td>
+
+                        <td>@record.Employee?.Name</td>
+
+                        <td>@record.Employee?.Department?.Name</td>
+
+                        <td>@record.Date.ToString("dd MMM yyyy")</td>
+
+                        <td>
+                            @(record.CheckIn?.ToString("HH:mm") ?? "--")
+                        </td>
+
+                        <td>
+                            @(record.CheckOut?.ToString("HH:mm") ?? "--")
+                        </td>
+
+                        <td>@record.WorkingHours.ToString("F2")</td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                @record.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Attendances.Any())
+                {
+                    <tr>
+                        <td colspan="8"
+                            class="text-center text-muted py-4">
+
+                            No attendance records found.
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

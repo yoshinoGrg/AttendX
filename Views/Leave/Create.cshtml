@@ -1,0 +1,136 @@
+@model LeaveRequest
+
+@{
+    ViewData["Title"] = "Apply for Leave";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Apply for Leave</h2>
+        <p class="text-muted">
+            Submit a new employee leave request.
+        </p>
+    </div>
+</div>
+
+<div class="panel">
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Employee
+                </label>
+
+                <select asp-for="EmployeeId"
+                        asp-items="ViewBag.Employees"
+                        class="form-select">
+
+                    <option value="">Select Employee</option>
+
+                </select>
+
+                <span asp-validation-for="EmployeeId"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Leave Type
+                </label>
+
+                <select asp-for="LeaveType"
+                        asp-items="Html.GetEnumSelectList<LeaveType>()"
+                        class="form-select">
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Start Date
+                </label>
+
+                <input asp-for="StartDate"
+                       type="date"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       class="form-control" />
+
+                <span asp-validation-for="StartDate"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    End Date
+                </label>
+
+                <input asp-for="EndDate"
+                       type="date"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       class="form-control" />
+
+                <span asp-validation-for="EndDate"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-12">
+
+                <label class="form-label">
+                    Reason for Leave
+                </label>
+
+                <textarea asp-for="Reason"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter your reason..."
+                          maxlength="500"></textarea>
+
+                <span asp-validation-for="Reason"
+                      class="text-danger"></span>
+
+            </div>
+
+        </div>
+
+        <div class="alert alert-info mt-4">
+
+            Leave requests are subject to approval
+            and available leave balance.
+
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Submit Application
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

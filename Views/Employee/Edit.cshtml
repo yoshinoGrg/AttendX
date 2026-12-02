@@ -1,0 +1,59 @@
+
+@model Employee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Edit Employee</h2>
+        <p class="text-muted">
+            Update employee information.
+        </p>
+    </div>
+</div>
+
+<div class="panel">
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.EmployeeId"
+          method="post">
+
+        <input asp-for="EmployeeId" type="hidden" />
+
+        <partial name="_EmployeeForm" model="Model" />
+
+        <div class="form-check form-switch mt-4">
+
+            <input asp-for="IsActive"
+                   class="form-check-input" />
+
+            <label asp-for="IsActive"
+                   class="form-check-label">
+                Active Employee
+            </label>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,161 @@
+﻿@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - AttendX</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="brand">
+
+                <span class="brand-icon">AX</span>
+                <span>AttendX</span>
+
+            </a>
+
+            <div class="sidebar-label">
+                MANAGEMENT
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a asp-controller="Report"
+                   asp-action="Index"
+                   class="@(currentController == "Report" ? "active" : "")">
+                
+                    Reports &amp; Analytics
+                
+                </a>
+
+                <a asp-controller="Dashboard"
+                   asp-action="Index"
+                   class="@(currentController == "Dashboard" ? "active" : "")">
+                    Dashboard
+                </a>
+
+                <a asp-controller="Employee"
+                   asp-action="Index"
+                   class="@(currentController == "Employee" ? "active" : "")">
+                    Employees
+                </a>
+
+                <a asp-controller="Attendance"
+                   asp-action="Index"
+                   class="@(currentController == "Attendance" ? "active" : "")">
+                    Attendance
+                </a>
+
+                <a asp-controller="Leave"
+                   asp-action="Index"
+                   class="@(currentController == "Leave" ? "active" : "")">
+                    Leave Requests
+                </a>
+
+                <a asp-controller="Notification"
+                   asp-action="Index"
+                   class="@(currentController == "Notification" ? "active" : "")">
+                    Notifications
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <strong>AttendX v1.0</strong>
+
+                <br />
+
+                Employee Attendance &amp; Leave Management
+
+                <br />
+
+                &copy; @DateTime.Now.Year AttendX
+
+            </div>
+
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <div>
+
+                    <strong>Management Portal</strong>
+
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <a asp-controller="Notification"
+                       asp-action="Index"
+                       class="topbar-notification">
+
+                        Notifications
+
+                    </a>
+
+                    <div class="admin-avatar">
+                        A
+                    </div>
+
+                    <div class="admin-info">
+
+                        <strong>Administrator</strong>
+
+                        <small>Local Demo</small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="content-area">
+
+                @RenderBody()
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

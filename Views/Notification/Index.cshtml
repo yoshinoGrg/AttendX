@@ -1,0 +1,112 @@
+@model List<Notification>
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="page-heading">
+
+    <div>
+
+        <h2>Notification Center</h2>
+
+        <p class="text-muted">
+            Attendance and leave activity notifications.
+        </p>
+
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-outline-primary">
+        Refresh
+    </a>
+
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+
+        <div class="stat-card">
+
+            <span>Total Notifications</span>
+
+            <h2 class="text-primary">
+                @Model.Count
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="stat-card">
+
+            <span>Notified Employees</span>
+
+            <h2 class="text-success">
+                @ViewBag.TotalNotifiedEmployees
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h5 class="mb-4">Activity Feed</h5>
+
+    @foreach (var notification in Model)
+    {
+        <div class="notification-item">
+
+            <div class="notification-icon">
+                N
+            </div>
+
+            <div class="flex-grow-1">
+
+                <strong>@notification.Message</strong>
+
+                <div class="text-muted small">
+
+                    Employee ID:
+                    @notification.EmployeeId
+
+                </div>
+
+                <div class="text-muted small">
+
+                    @notification.CreatedAt.ToString(
+                        "dd MMM yyyy, hh:mm:ss tt")
+
+                </div>
+
+            </div>
+
+            <span class="badge bg-primary">
+                Event
+            </span>
+
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+
+            <h5>No notifications yet</h5>
+
+            <p class="text-muted">
+
+                Attendance and leave events will appear here.
+
+            </p>
+
+        </div>
+    }
+
+</div>

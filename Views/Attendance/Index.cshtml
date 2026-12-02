@@ -1,0 +1,211 @@
+@model AttendanceViewModel
+
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<div class="page-heading">
+
+    <div>
+        <h2>Attendance Management</h2>
+
+        <p class="text-muted">
+            @Model.Date.ToString("dddd, dd MMMM yyyy")
+        </p>
+    </div>
+
+    <a asp-action="History"
+       class="btn btn-outline-primary">
+        Attendance History
+    </a>
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Total Employees</span>
+            <h2>@Model.TotalEmployees</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Checked In</span>
+            <h2 class="text-success">
+                @Model.CheckedIn
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Checked Out</span>
+            <h2 class="text-primary">
+                @Model.CheckedOut
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Not Checked In</span>
+            <h2 class="text-warning">
+                @Model.NotCheckedIn
+            </h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h5 class="mb-4">Daily Attendance</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Employee</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Working Hours</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var employee in Model.Employees)
+                {
+                    var record = Model.Records.FirstOrDefault(
+                        a => a.EmployeeId == employee.EmployeeId
+                    );
+
+                    <tr>
+
+                        <td>@employee.EmployeeCode</td>
+
+                        <td>
+                            <strong>@employee.Name</strong>
+                            <br />
+                            <small class="text-muted">
+                                @employee.Designation
+                            </small>
+                        </td>
+
+                        <td>
+                            @(record?.CheckIn?.ToString("hh:mm tt") ?? "--")
+                        </td>
+
+                        <td>
+                            @(record?.CheckOut?.ToString("hh:mm tt") ?? "--")
+                        </td>
+
+                        <td>
+                            @(record?.WorkingHours.ToString("F2") ?? "0.00") hrs
+                        </td>
+
+                        <td>
+
+                            @if (record == null)
+                            {
+                                <span class="badge bg-secondary">
+                                    Not Checked In
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge @(record.Status == AttendanceStatus.Present
+                                    ? "bg-success"
+                                    : "bg-warning text-dark")">
+
+                                    @record.Status
+
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            @if (record == null)
+                            {
+                                <form asp-action="CheckIn"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="employeeId"
+                                           value="@employee.EmployeeId" />
+
+                                    <button class="btn btn-success btn-sm">
+                                        Check In
+                                    </button>
+
+                                </form>
+                            }
+                            else if (record.CheckOut == null)
+                            {
+                                <form asp-action="CheckOut"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="employeeId"
+                                           value="@employee.EmployeeId" />
+
+                                    <button class="btn btn-primary btn-sm">
+                                        Check Out
+                                    </button>
+
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-success">
+                                    Completed
+                                </span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Employees.Any())
+                {
+                    <tr>
+                        <td colspan="7"
+                            class="text-center text-muted py-4">
+
+                            No active employees found.
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

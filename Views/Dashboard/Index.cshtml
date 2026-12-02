@@ -1,0 +1,323 @@
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-heading">
+
+    <div>
+        <h2>Dashboard Overview</h2>
+
+        <p class="text-muted">
+            @DateTime.Now.ToString("dddd, dd MMMM yyyy")
+        </p>
+    </div>
+
+    <a asp-controller="Employee"
+       asp-action="Create"
+       class="btn btn-primary">
+        + Add Employee
+    </a>
+
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Total Employees</span>
+            <h2>@Model.TotalEmployees</h2>
+            <small class="text-success">
+                @Model.ActiveEmployees active
+            </small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Today's Attendance</span>
+            <h2 class="text-success">
+                @Model.TodayAttendance
+            </h2>
+            <small class="text-muted">
+                @Model.AttendanceRate% attendance rate
+            </small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Pending Leaves</span>
+            <h2 class="text-warning">
+                @Model.PendingLeaves
+            </h2>
+            <small class="text-muted">
+                Awaiting review
+            </small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Departments</span>
+            <h2 class="text-primary">
+                @Model.TotalDepartments
+            </h2>
+            <small class="text-muted">
+                Organization units
+            </small>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-lg-6">
+
+        <div class="panel h-100">
+
+            <h5 class="mb-4">Attendance Overview</h5>
+
+            <div class="attendance-ring"
+                 style="--percentage: @Model.AttendanceRate.ToString(System.Globalization.CultureInfo.InvariantCulture)%">
+
+                <div class="ring-content">
+                    <h2>@Model.AttendanceRate%</h2>
+                    <small>Attendance</small>
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+
+                <div class="metric-row">
+                    <span>Present</span>
+                    <strong class="text-success">
+                        @Model.Present
+                    </strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Late</span>
+                    <strong class="text-warning">
+                        @Model.Late
+                    </strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Half Day</span>
+                    <strong>@Model.HalfDay</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Not Checked In</span>
+                    <strong class="text-danger">
+                        @Model.NotCheckedIn
+                    </strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>On Approved Leave</span>
+                    <strong class="text-primary">
+                        @Model.OnLeave
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="panel h-100">
+
+            <h5 class="mb-4">Department Distribution</h5>
+
+            @foreach (var department in Model.DepartmentCounts)
+            {
+                var percentage = Model.ActiveEmployees == 0
+                    ? 0
+                    : department.Value * 100.0 /
+                      Model.ActiveEmployees;
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>@department.Key</span>
+
+                        <strong>@department.Value</strong>
+
+                    </div>
+
+                    <div class="progress" style="height: 10px;">
+
+                        <div class="progress-bar"
+                             style="width: @(percentage.ToString(System.Globalization.CultureInfo.InvariantCulture))%">
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="panel mb-4">
+
+    <h5 class="mb-4">Leave Analytics</h5>
+
+    <div class="row text-center">
+
+        <div class="col-4">
+
+            <h2 class="text-warning">
+                @Model.PendingLeaves
+            </h2>
+
+            <span>Pending</span>
+
+        </div>
+
+        <div class="col-4">
+
+            <h2 class="text-success">
+                @Model.ApprovedLeaves
+            </h2>
+
+            <span>Approved</span>
+
+        </div>
+
+        <div class="col-4">
+
+            <h2 class="text-danger">
+                @Model.RejectedLeaves
+            </h2>
+
+            <span>Rejected</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="panel mb-4">
+
+    <div class="d-flex justify-content-between mb-3">
+
+        <h5>Recent Attendance</h5>
+
+        <a asp-controller="Attendance"
+           asp-action="History">
+            View All
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var record in Model.RecentAttendance)
+                {
+                    <tr>
+
+                        <td>@record.Employee?.Name</td>
+
+                        <td>
+                            @record.Date.ToString("dd MMM yyyy")
+                        </td>
+
+                        <td>
+                            @(record.CheckIn?.ToString("hh:mm tt") ?? "--")
+                        </td>
+
+                        <td>
+                            @(record.CheckOut?.ToString("hh:mm tt") ?? "--")
+                        </td>
+
+                        <td>@record.Status</td>
+
+                    </tr>
+                }
+
+                @if (!Model.RecentAttendance.Any())
+                {
+                    <tr>
+                        <td colspan="5"
+                            class="text-center text-muted">
+                            No attendance records.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <div class="d-flex justify-content-between mb-3">
+
+        <h5>Recent Activity</h5>
+
+        <a asp-controller="Notification"
+           asp-action="Index">
+            View All
+        </a>
+
+    </div>
+
+    @foreach (var notification in Model.RecentNotifications)
+    {
+        <div class="activity-item">
+
+            <div class="activity-dot"></div>
+
+            <div>
+
+                <strong>@notification.Message</strong>
+
+                <div class="text-muted small">
+                    @notification.CreatedAt.ToString("dd MMM, hh:mm tt")
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    @if (!Model.RecentNotifications.Any())
+    {
+        <p class="text-muted">
+            No activity recorded in this session.
+        </p>
+    }
+
+</div>

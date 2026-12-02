@@ -1,0 +1,36 @@
+# .NET build files
+bin/
+obj/
+publish/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# SQLite database
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Generated reports
+*-report.csv
+
+# Environment and secrets
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.tar.gz
+
+# Operating system
+.DS_Store
+Thumbs.db

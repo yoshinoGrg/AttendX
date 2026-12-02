@@ -1,0 +1,94 @@
+@model ReportViewModel
+
+<div class="panel mb-4">
+
+    <div class="page-heading">
+
+        <h5>Leave Report</h5>
+
+        <a asp-action="ExportLeave"
+           asp-route-startDate="@Model.StartDate.ToString("yyyy-MM-dd")"
+           asp-route-endDate="@Model.EndDate.ToString("yyyy-MM-dd")"
+           asp-route-employeeId="@Model.EmployeeId"
+           asp-route-departmentId="@Model.DepartmentId"
+           class="btn btn-success btn-sm">
+
+            Download CSV
+
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var leave in Model.LeaveRequests)
+                {
+                    var badgeClass = leave.Status switch
+                    {
+                        LeaveStatus.Approved => "bg-success",
+                        LeaveStatus.Rejected => "bg-danger",
+                        LeaveStatus.Pending => "bg-warning text-dark",
+                        _ => "bg-secondary"
+                    };
+
+                    <tr>
+
+                        <td>@leave.Employee?.Name</td>
+
+                        <td>@leave.Employee?.Department?.Name</td>
+
+                        <td>@leave.LeaveType</td>
+
+                        <td>@leave.StartDate.ToString("dd MMM yyyy")</td>
+
+                        <td>@leave.EndDate.ToString("dd MMM yyyy")</td>
+
+                        <td>@leave.TotalDays</td>
+
+                        <td>@leave.Reason</td>
+
+                        <td>
+                            <span class="badge @badgeClass">
+                                @leave.Status
+                            </span>
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.LeaveRequests.Any())
+                {
+                    <tr>
+                        <td colspan="8"
+                            class="text-center text-muted py-4">
+
+                            No leave records found.
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

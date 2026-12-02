@@ -1,0 +1,195 @@
+@model List<LeaveRequest>
+
+@{
+    ViewData["Title"] = "Leave Management";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Leave Management</h2>
+        <p class="text-muted">
+            Manage employee leave applications.
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Apply for Leave
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Total Requests</span>
+            <h2>@Model.Count</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Pending</span>
+            <h2 class="text-warning">
+                @Model.Count(l => l.Status == LeaveStatus.Pending)
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Approved</span>
+            <h2 class="text-success">
+                @Model.Count(l => l.Status == LeaveStatus.Approved)
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Rejected</span>
+            <h2 class="text-danger">
+                @Model.Count(l => l.Status == LeaveStatus.Rejected)
+            </h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h5 class="mb-4">Leave Applications</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var leave in Model)
+                {
+                    var badgeClass = leave.Status switch
+                    {
+                        LeaveStatus.Approved => "bg-success",
+                        LeaveStatus.Rejected => "bg-danger",
+                        LeaveStatus.Pending => "bg-warning text-dark",
+                        _ => "bg-secondary"
+                    };
+
+                    <tr>
+
+                        <td>
+                            <strong>@leave.Employee?.Name</strong>
+                            <br />
+                            <small class="text-muted">
+                                @leave.Employee?.EmployeeCode
+                            </small>
+                        </td>
+
+                        <td>@leave.LeaveType</td>
+
+                        <td>
+                            @leave.StartDate.ToString("dd MMM yyyy")
+                        </td>
+
+                        <td>
+                            @leave.EndDate.ToString("dd MMM yyyy")
+                        </td>
+
+                        <td>@leave.TotalDays</td>
+
+                        <td>@leave.Reason</td>
+
+                        <td>
+                            <span class="badge @badgeClass">
+                                @leave.Status
+                            </span>
+                        </td>
+
+                        <td>
+
+                            @if (leave.Status == LeaveStatus.Pending)
+                            {
+                                <div class="d-flex gap-2">
+
+                                    <form asp-action="Approve"
+                                          asp-route-id="@leave.LeaveId"
+                                          method="post"
+                                          onsubmit="return confirm('Approve this request?');">
+
+                                        <button class="btn btn-success btn-sm">
+                                            Approve
+                                        </button>
+
+                                    </form>
+
+                                    <form asp-action="Reject"
+                                          asp-route-id="@leave.LeaveId"
+                                          method="post"
+                                          onsubmit="return confirm('Reject this request?');">
+
+                                        <button class="btn btn-danger btn-sm">
+                                            Reject
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">
+                                    Reviewed
+                                </span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8"
+                            class="text-center text-muted py-5">
+
+                            No leave applications found.
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

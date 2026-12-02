@@ -1,0 +1,141 @@
+@model List<Attendance>
+
+@{
+    ViewData["Title"] = "Attendance History";
+}
+
+<div class="page-heading">
+
+    <div>
+        <h2>Attendance History</h2>
+
+        <p class="text-muted">
+            View and filter employee attendance records.
+        </p>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-primary">
+        Daily Attendance
+    </a>
+
+</div>
+
+<div class="panel">
+
+    <form method="get" class="row g-3 mb-4">
+
+        <div class="col-md-5">
+
+            <label class="form-label">Employee</label>
+
+            <select name="employeeId" class="form-select">
+
+                <option value="">All Employees</option>
+
+                @foreach (Employee employee in ViewBag.Employees)
+                {
+                    <option value="@employee.EmployeeId"
+                            selected="@(ViewBag.EmployeeId == employee.EmployeeId)">
+
+                        @employee.EmployeeCode - @employee.Name
+
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label class="form-label">Date</label>
+
+            <input type="date"
+                   name="date"
+                   value="@ViewBag.Date"
+                   class="form-control" />
+
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end gap-2">
+
+            <button class="btn btn-primary">
+                Filter
+            </button>
+
+            <a asp-action="History"
+               class="btn btn-outline-secondary">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Working Hours</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var record in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @(record.Employee?.Name
+                                ?? $"Employee #{record.EmployeeId}")
+                        </td>
+
+                        <td>
+                            @record.Date.ToString("dd MMM yyyy")
+                        </td>
+
+                        <td>
+                            @(record.CheckIn?.ToString("hh:mm tt") ?? "--")
+                        </td>
+
+                        <td>
+                            @(record.CheckOut?.ToString("hh:mm tt") ?? "--")
+                        </td>
+
+                        <td>
+                            @record.WorkingHours.ToString("F2") hrs
+                        </td>
+
+                        <td>
+                            @record.Status
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6"
+                            class="text-center text-muted py-4">
+                            No attendance records found.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
